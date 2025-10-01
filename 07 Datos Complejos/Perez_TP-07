@@ -1,0 +1,190 @@
+#1) Dado el diccionario precios_frutas
+#precios_frutas = {'Banana': 1200, 'Ananá': 2500, 'Melón': 3000, 'Uva':
+#1450}
+#Añadir las siguientes frutas con sus respectivos precios:
+#● Naranja = 1200
+#● Manzana = 1500
+#● Pera = 2300
+
+#Ejercicio(1)
+precios_frutas =   {'Banana': 1200,
+                    'Ananá': 2500,
+                    'Melón': 3000, 
+                    'Uva': 1450   }
+
+precios_frutas.update({"Naranja" : 1200, "Manzana" : 1500,"Pera" : 2300})
+
+#print(precios_frutas)
+
+
+#2) Siguiendo con el diccionario precios_frutas que resulta luego de ejecutar el código
+#desarrollado en el punto anterior, actualizar los precios de las siguientes frutas:
+#● Banana = 1330
+#● Manzana = 1700
+#● Melón = 2800
+
+precios_frutas["Banana"] = 1330
+precios_frutas["Manzana"] = 1700
+precios_frutas["Melón"] = 2800
+
+print(precios_frutas)
+
+
+#3) Siguiendo con el diccionario precios_frutas que resulta luego de ejecutar el código
+#desarrollado en el punto anterior, crear una lista que contenga únicamente las frutas sin los
+#precios.
+
+lista_de_frutas = precios_frutas.keys()
+
+print(lista_de_frutas)
+
+#4) Escribí un programa que permita almacenar y consultar números telefónicos.
+#• Permití al usuario cargar 5 contactos con su nombre como clave y número como valor.
+#• Luego, pedí un nombre y mostrale el número asociado, si existe.
+
+
+contactos = {}
+
+for i in range(3):
+    nombre = input(f"ingrese el nombre del contacto {(i)}: ")
+    numero = input(f"ingrese el numero del contacto {nombre}: ")
+    contactos[nombre] = numero
+    
+    
+pedi_nombre = input("ingrese un nombre, (si existe), mostrare el numero asociado: ")
+
+if pedi_nombre in contactos:
+    print(f"el nombre ingresado tiene el numero: {contactos[pedi_nombre]}")
+        
+else:
+    print("el nombre ingresado no existe")
+        
+        
+        
+#5) Solicita al usuario una frase e imprime:
+#• Las palabras únicas (usando un set).
+#• Un diccionario con la cantidad de veces que aparece cada palabra.
+
+frase = input("ingrese una frase: ")
+
+palabras = frase.split()
+
+palabras_unicas = set(palabras)
+
+print(f"palabras unicas: {palabras_unicas}")
+
+contador ={}
+
+for palabra in palabras:
+    contador[palabra] = contador.get(palabra, 0) + 1
+    
+print(f"cantidad de veces que se repitieron las palabras: {contador}")
+
+
+#6) Permití ingresar los nombres de 3 alumnos, y para cada uno una tupla de 3 notas.
+#Luego, mostrá el promedio de cada alumno
+
+alumnos = {}
+
+for i in range(3):
+    
+    nombre = input(f"ingrese el nombre del alumno {i+1}: ")
+    
+    notas = []
+    
+    for j in range(3):
+        nota = float(input(f"ingrese la nota {j+1}: "))
+        
+        notas.append(nota)
+        
+        alumnos[nombre] = tuple(notas)     
+        
+for nombre,notas in alumnos.items():
+    promedio = round(sum(notas) / 3)
+    print(f"{nombre} : {promedio}")
+    
+
+#7) Dado dos sets de números, representando dos listas de estudiantes que aprobaron Parcial 1
+#y Parcial 2:
+#• Mostrá los que aprobaron ambos parciales.
+#• Mostrá los que aprobaron solo uno de los dos.
+#• Mostrá la lista total de estudiantes que aprobaron al menos un parcial (sin repetir)
+
+parcial_1 = {1,2,3,4,5,6}
+parcial_2 = {4,7,9,3,8,2}
+
+ambos_parciales = parcial_1 & parcial_2
+solo_uno = parcial_1 ^ parcial_2
+almenos_un_parcial = parcial_1 | parcial_2
+
+print(f"Los que aprobaron los dos parciales {ambos_parciales}")
+print(f"solo los que aprobaron uno de los dos {solo_uno}")
+
+print(f"lista total delo que aprobaron al menos un parcial: {almenos_un_parcial}")
+
+
+#8) Armá un diccionario donde las claves sean nombres de productos y los valores su stock.
+#Permití al usuario:
+#• Consultar el stock de un producto ingresado.
+#• Agregar unidades al stock si el producto ya existe.
+#• Agregar un nuevo producto si no existe.
+
+
+
+negocio = {
+    "pepsi": 10,
+    "coca cola": 11,
+    "sprit":9
+}
+
+
+producto = input("ingrese un producto: ")
+
+
+if producto in negocio:
+    agregar = int(input("ingrese cuantas unidades quiere agregar: "))
+    negocio[producto] += agregar
+    print(f"stok : {producto} , {negocio[producto]}")
+else:
+    nuevo_producto = int(input("ooooo producto nuevo. ingresa las unidades iniciales: "))
+    negocio[producto] = nuevo_producto
+    print(f"nuevo producto : {producto} : stok : {negocio[producto]}")
+    
+    
+    
+    
+    
+#9) Creá una agenda donde las claves sean tuplas de (día, hora) y los valores sean eventos.
+#Permití consultar qué actividad hay en cierto día y hora.
+
+agenda = {
+    ("lunes","08:00") : "univercidad",
+    ("martes","10:30") : "Gimnasio",
+    ("miercoles","15:00") : "Reunion",
+    ("jueves","17:30") : "futbol",
+    ("viernes","20:00") : "cumpleaños"
+}
+
+dia = input("ingrese el dia: ")
+hora = input("ingrese la hora: ")
+clave = (dia,hora)
+if clave in agenda:
+    print(f"El evento es: {agenda[clave]}")
+    
+    
+    
+#10) Dado un diccionario que mapea nombres de países con sus capitales, construí un nuevo
+#diccionario donde:
+#• Las capitales sean las claves.
+#• Los países sean los valores
+
+diccionario_paises_capitales = {
+    "Alemania": "Berlín",
+    "Francia": "París",
+    "Reino Unido": "Londres",
+    "España": "Madrid"
+}
+
+diccionario_capitales_paises = {capital: pais for pais, capital in diccionario_paises_capitales.items()}
+
+print(diccionario_capitales_paises)   
